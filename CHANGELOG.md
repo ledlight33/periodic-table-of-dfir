@@ -1,10 +1,92 @@
 # Changelog
 
+## v1.3.2 - December 2026
+
+### Changed: core tools (still exactly 118)
+| # | In | Out |
+|---|---|---|
+| 20 | FACT | RE&CT |
+| 46 | tcpflow | Zui |
+| 47 | nfdump | Stenographer |
+| 74 | Plaso | MFTECmd |
+| 75 | AVML | CyLR (was #81) |
+| 84 | Zircolite | DeepBlueCLI |
+| 97 | androidqf | Magnet ACQUIRE |
+| 101 | SAF (Sysdiagnose Analysis Framework) | APOLLO |
+| 106 | WinPmem | Cado Response (was #113) |
+| 110 | Cloud Forensics Utils | CloudQuery (was #109) |
+
+- To keep every category in one block, Security Onion, CrowdStrike, Carbon Black, Oxygen, Loki-RS and Thor moved to #76-#81, and GuardDuty, CloudTrail, Prowler, AzureHound, ROADtools and Invictus IR moved one number up
+- Category totals: Disk & Memory 14 → 16, Incident Response 17 → 16, Cloud 10 → 9
+- LOKI is now Loki-RS, Elastic EDR is now Elastic Defend, and Magnet Graykey follows the vendor spelling
+- Symbols: Reg Explorer RX → **Re**, Thor Th → **Tr**, because they differed from REMnux (Rx) and TheHive (TH) only in letter case
+
+### Changed: synthetic row (8 → 13)
+- 125 Elastic AI Agent replaces Elastic AI Assistant · 126 BelkaGPT replaces AI Investigator
+- New: 127 Cellebrite Genesis · 128 Mulder · 129 GhidraMCP · 130 IDA MCP · 131 REA
+
+### Added
+- **Phone layout.** Under 720 px the tiles flow in a compact grid with every category together. The first tap opens a panel with the details and an "Open website" button, the second tap opens the site. Before, more than half of the tiles were cut or off screen on a 390 px phone
+- **Keyboard support.** Tooltips open on focus, the copy button and the 119+ tile react to Enter and Space, and tiles that a filter dims are skipped by the Tab key
+- A message when no tool matches a search, and a result count for screen readers
+- **Print shop versions** with 3 mm bleed and trim size: `assets/poster-a1-bleed.pdf` and `assets/handout-a3-bleed.pdf`
+- **`scripts/export-print.py`** builds every PDF and image in `assets/` and stops if a page size, a page count or a tool is wrong. The A3 edition now lives in the repo too, as `print.html?a3`
+- Title, author and license inside every PDF, and a two sided print hint in the handout
+- Favicon, and a share image in the format social networks expect, with title and author
+- DOI badge, citation section, and the DOI on the poster and the handout
+- Trademark note: independent project, listing does not imply affiliation or endorsement
+
+### Changed: look
+- **Tool names** are larger and no longer cut: long names use two lines. On a phone held sideways the tiles show only a larger symbol, and the name opens with a tap
+- **License dots** have a dark ring, so all five colors stand out on every tile. Before, 48 of the 131 dots almost disappeared in the color of their tile
+- **Dark letters** on Frameworks & Standards, Mobile Forensics and their markers, where white was hard to read
+- The how-to-read key is larger and centered, and search box, version and quote are easier to see
+- Tooltips use words instead of emoji: "Windows, Linux, macOS", "Copy", "Copied"
+- A line under the footer with the terms and links to suggest a tool, the data and the DOI
+- The print button is blue like the other links, and says what it does: "Print or download the poster"
+- **A calm background.** The falling digits and the moving light line are gone. The website has the same quiet lines as the poster and the slides, and nothing on the page keeps moving by itself
+
+### Changed: website
+- **Search** now covers vendors, full product names, platforms and licenses as well, and every word has to match. Web addresses and install commands are no longer searched, they lit up unrelated tiles. One or two letters only match the start of a name or category
+- The synthetic row closes again when the search that opened it is cleared, and stays open when it was opened by hand
+- A tooltip only reacts where it should: the address opens the site, the command is copied, the rest is just text
+
+### Changed: print
+- `print.html` is exactly one A1 sheet, dark to the edge, with larger tool names. On screen it shows the whole sheet, with links to the finished PDFs
+- **The poster has one QR code, and it opens the interactive table.** It takes the place of the LinkedIn code in the empty corner under the table, 66 mm wide on A1 and 33 mm on A3. The LinkedIn address stays next to the name
+- The back of the handout has both codes: the interactive table in a box of its own, 28 mm wide, and LinkedIn next to the name, 25 mm
+- Larger title, symbols, numbers, license dots, category names and how-to-read key, and a footer in line with the table
+- Poster and handout use the typeface of the website. The Inter files are in `assets/fonts`, so the pages no longer depend on a typeface that only Windows has
+- The handout index shows the license colors of the front side
+- The footer names the address of the interactive version and the terms of use
+- The tool index on the back of the handout has larger type, darker numbers and even columns
+- `assets/poster-4k.png` shows the whole table. It is 3840 px wide and as tall as the page, not 3840×2160 as described before
+
+### Changed: license wording
+- The same terms in `LICENSE`, `README.md`, `tools.json` and the handout, in the same words. Using the table at work stays free and needs no permission
+- The Inter font files keep their own license, the SIL Open Font License 1.1
+- `LICENSE` now says which license covers what: MIT for the program code, CC BY-NC 4.0 for the tool data, descriptions, layout, colors and exported files
+
+### Fixed
+- **License labels:** Graylog and Security Onion are Freemium, Volatility and MVT are Free. Core totals are now 64 Open Source, 23 Commercial, 11 Freemium, 13 Free, 7 Standards
+- **Install commands:** the Snort and Ghidra commands were replaced, nfdump, Plaso and Cloud Forensics Utils gained one. 27 tools carry a command
+- **Links** that had moved to a new address, among them NIST SP 800-61 (now Revision 3), Sentinel, OpenCTI, Hindsight, Binalyze, Arsenal Image Mounter, Carbon Black, Oxygen, Chainsaw, AzureHound, Ghidra, Cellebrite and MSAB XRY
+- **Platforms** of Cyber Triage, RITA, Invictus IR, Arkime, Malcolm and libimobiledevice
+- **Descriptions** of UFADE, ALEX, AzureHound, ROADtools, Invictus IR, Hindsight, MVT and others, to match what each project says about itself
+- The copy button confirmed even when copying had failed. Now it selects the command and shows the keys to copy it
+- A middle click on an install command opened the tool's site
+- Shared filter links work with an encoded comma or capital letters, and filtering keeps the other parameters of the address
+- The reduced motion setting now also covers the row highlight
+- The print button no longer breaks into two pieces, and the footer can always be reached, on narrow windows
+- Older notes in this file: the real size of the QR codes, and claims about link and platform checks that said more than was done
+
+---
+
 ## v1.3.1 - September 2026
 
 ### Added
 - **A1 wall poster** (`assets/poster-a1.pdf`), single page, vector, print ready
-- **A3 double sided handout** (`assets/handout-a3-2pages.pdf`): the table on the front, a full tool index on the back grouped by category, with the 25 install commands printed out. The reverse side is built by `handout-back.html` from the same `script.js` data, so it can never drift from the table
+- **A3 double sided handout** (`assets/handout-a3-2pages.pdf`): the table on the front, a full tool index on the back grouped by category, with the 25 install commands printed out. The reverse side is built by `handout-back.html` from the same `script.js` data. The PDF has to be exported again after a change
 - **`assets/poster-slide.png`** (3840 px) for slide decks
 - **`CITATION.cff`** so GitHub offers a ready citation, including ORCID
 - Soft blueprint grid behind the printed table, so the large dark areas do not read as flat ink
@@ -14,7 +96,7 @@
 - **Print fonts.** Google serves Inter as a variable font, which Chrome cannot embed in a PDF: it fell back to Type3 glyph drawing, printing soft and risking print RIP issues. Both print pages now use an embeddable system face, verified at zero Type3 fonts
 - Both sides of the handout now use the same typeface, they previously differed
 - `print.html` fitted on two sheets after the synthetic row was added; spacing reworked to fit one A1 sheet again
-- QR codes enlarged: 6.1 cm on the poster, 2.6 cm on the handout, the previous sizes were hard to scan
+- QR images enlarged to 6.1 cm on the poster and 2.6 cm on the handout. The code inside them measures 3.7 cm and 1.6 cm
 - `renderTable` and `renderLegend` no longer throw on pages that load `script.js` for data only, which also silenced a long standing error on `print.html` and `poster.html`
 - `assets/og-image.png` regenerated, it was still a pre v1.3 image without the synthetic row
 
@@ -23,10 +105,10 @@
 ## v1.3 - July 2026
 
 ### Added
-- **Period 8 - Synthetic Elements (119-126)**: expandable extension row for AI DFIR tools, mirroring how real elements beyond 118 are lab-synthesized and unconfirmed. A single **119+ toggle tile under element 89** expands the row to the right on click (auto-expands when the AI filter or a matching search is used; always expanded on print/poster). Rendered as white tiles with black lettering, dashed borders, and a slow radiation-pulse glow:
+- **Period 8 - Synthetic Elements (119-126)**: expandable extension row for AI DFIR tools, mirroring the still hypothetical elements beyond 118. A single **119+ toggle tile under element 89** expands the row to the right on click (auto-expands when the AI filter or a matching search is used; always expanded on print/poster). Rendered as white tiles with black lettering, dashed borders, and a slow radiation-pulse glow:
   - 119 Security Copilot (Microsoft) · 120 Charlotte AI (CrowdStrike) · 121 Purple AI (SentinelOne) · 122 Gemini SecOps (Google) · 123 Magnet Copilot · 124 Code Insight (VirusTotal) · 125 Elastic AI Assistant · 126 AI Investigator (Cado)
 - **AI · Synthetic category** - 10th legend entry and filter button, white with black lettering, with a "119+ AI·SYN" row marker that flashes the row on hover
-- **Install-command chips** - 25 open-source tools carry a copyable one-line install command (`pip` / `brew` / `apt` / `winget`) inside the tooltip, with clipboard API + execCommand fallback
+- **Install-command chips** - 25 tools carry a copyable one-line install command (`pip` / `brew` / `apt` / `winget`) inside the tooltip, with clipboard API + execCommand fallback
 - **tools.json** - the full table published as a machine-readable open dataset, generated from script.js by `scripts/build-tools-json.mjs`
 
 ### Changed
@@ -35,7 +117,7 @@
 - `print.html` / `poster.html`: grid rows extended, synthetic row rendered statically (no animation on paper), legend tightened to fit 10 categories on one line
 
 ### Verified
-- All 126 tool URLs checked - 122 return HTTP 200; the remaining 4 (Graylog, OpenText, ISO ×2) are bot-blocked for scripts but confirmed live in a browser
+- All 126 tool URLs checked in July 2026: 122 return HTTP 200, the remaining 4 (Graylog, OpenText, ISO ×2) block automated checks
 
 ---
 
@@ -87,7 +169,7 @@
 - **PiRogue Tool Suite (#89)** - added to Mobile Forensics
 - **Lanthanide/actinide-style indicator tiles** - "57-71 MA·RE" and "89-103 MOB" markers at row 6/7 col 3, mirroring the real periodic table's lanthanide/actinide layout
 - **Hover flash animation on extension rows** - hovering an indicator tile pulses all malware or mobile tools on the table
-- **Platform support icons in tooltips** - 🪟 Windows / 🐧 Linux / 🍎 macOS / 🌐 Web / 📋 Standard / 🔌 Appliance, verified per tool
+- **Platform support icons in tooltips** - 🪟 Windows / 🐧 Linux / 🍎 macOS / 🌐 Web / 📋 Standard / 🔌 Appliance
 - **Search clear button (✕)** - appears when text is typed into the search bar
 - **Open Graph + Twitter Card meta tags** - for proper LinkedIn/Twitter preview rendering when the link is shared
 - **SEO meta description and keywords**
@@ -140,7 +222,7 @@
 - **Print version `print.html` 2-page split** fixed via `@page { size: A1 landscape }` and footer relocated inside `.container`
 
 ### Verified
-- Platform support data cross-checked across all 118 tools against official documentation
+- Platform support data reviewed for all 118 tools, corrections welcome
 - Open source count: 69 tools
 
 ---

@@ -5,11 +5,12 @@
     "homepage": "https://ledlight33.github.io/periodic-table-of-dfir/",
     "repository": "https://github.com/ledlight33/periodic-table-of-dfir",
     "license": "CC BY-NC 4.0 with attribution to Marino Bekios",
-    "licenseNote": "Use inside any organisation, including commercial ones, is free and needs no permission: internal reference, training, teaching, printing and sharing with your team. Written permission is only required to sell or monetise the work itself, for example reselling prints or bundling it into a paid product or course.",
+    "licenseNote": "Use inside any organization, including commercial ones, is free and needs no permission: internal reference, internal training, teaching, printing and sharing with your team. Permission is needed to sell it, to put it in a paid product or commercial service, or to use it in marketing.",
+    "trademarks": "Independent project. Product names and trademarks belong to their owners. Listing does not imply affiliation or endorsement.",
     "doi": "10.5281/zenodo.22667666",
     "citation": "Bekios, M. (2026). The Periodic Table of DFIR. Zenodo. https://doi.org/10.5281/zenodo.22667666",
-    "toolCount": 126,
-    "generated": "2026-09-09"
+    "toolCount": 131,
+    "generated": "2026-12-26"
   },
   "categories": {
     "framework": {
@@ -109,8 +110,7 @@
       "category": "ir",
       "license": "cm",
       "platforms": [
-        "win",
-        "lin"
+        "win"
       ],
       "url": "https://www.cybertriage.com",
       "description": "Automated incident response forensics"
@@ -150,8 +150,8 @@
       "platforms": [
         "standard"
       ],
-      "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final",
-      "description": "Computer security incident handling guide"
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "description": "Incident response recommendations (CSF 2.0 profile)"
     },
     {
       "number": 5,
@@ -172,7 +172,7 @@
       "symbol": "Gl",
       "name": "Graylog",
       "category": "logti",
-      "license": "os",
+      "license": "fm",
       "platforms": [
         "lin"
       ],
@@ -200,7 +200,7 @@
       "platforms": [
         "web"
       ],
-      "url": "https://azure.microsoft.com/en-us/products/microsoft-sentinel",
+      "url": "https://www.microsoft.com/en-us/security/business/siem-and-xdr/microsoft-sentinel-siem",
       "description": "Microsoft cloud-native SIEM solution"
     },
     {
@@ -225,7 +225,7 @@
       "platforms": [
         "web"
       ],
-      "url": "https://www.opencti.io",
+      "url": "https://filigran.io/products/opencti",
       "description": "Open-source cyber threat intelligence platform"
     },
     {
@@ -339,15 +339,15 @@
     },
     {
       "number": 20,
-      "symbol": "RE",
-      "name": "RE&CT",
+      "symbol": "FC",
+      "name": "FACT",
       "category": "framework",
-      "license": "os",
+      "license": "fr",
       "platforms": [
         "standard"
       ],
-      "url": "https://atc-project.github.io/atc-react/",
-      "description": "Framework of incident response actions"
+      "url": "https://zenodo.org/records/18005597",
+      "description": "Framework for attributing digital evidence to a person"
     },
     {
       "number": 21,
@@ -373,14 +373,14 @@
         "win"
       ],
       "url": "https://www.exterro.com/digital-forensics-software/ftk-imager",
-      "description": "Forensic disk imaging and preview tool"
+      "description": "Forensic disk imaging, preview and RAM capture tool"
     },
     {
       "number": 23,
       "symbol": "Vo",
       "name": "Volatility",
       "category": "disk",
-      "license": "os",
+      "license": "fr",
       "platforms": [
         "win",
         "lin",
@@ -427,7 +427,7 @@
         "win"
       ],
       "url": "https://www.opentext.com/products/forensic",
-      "description": "Enterprise digital investigation solution"
+      "description": "Digital investigation suite, now OpenText Forensic"
     },
     {
       "number": 27,
@@ -511,7 +511,7 @@
       ],
       "url": "https://www.snort.org",
       "description": "Open-source intrusion detection system",
-      "install": "sudo apt install snort"
+      "install": "brew install snort"
     },
     {
       "number": 33,
@@ -534,7 +534,8 @@
       "category": "network",
       "license": "os",
       "platforms": [
-        "lin"
+        "lin",
+        "mac"
       ],
       "url": "https://arkime.com",
       "description": "Full packet capture and search system"
@@ -546,9 +547,7 @@
       "category": "network",
       "license": "os",
       "platforms": [
-        "win",
-        "lin",
-        "mac"
+        "lin"
       ],
       "url": "https://github.com/activecm/rita",
       "description": "Real intelligence threat analytics for Zeek"
@@ -598,8 +597,8 @@
       "platforms": [
         "win"
       ],
-      "url": "https://github.com/EricZimmerman/KapeFiles",
-      "description": "Kroll artifact parser and extractor"
+      "url": "https://ericzimmerman.github.io/KapeDocs/",
+      "description": "Kroll triage collector and parser (check license for paid client work)"
     },
     {
       "number": 40,
@@ -641,8 +640,8 @@
         "lin",
         "mac"
       ],
-      "url": "https://github.com/obsidianforensics/hindsight",
-      "description": "Chrome/Chromium browser forensics tool",
+      "url": "https://github.com/RyanDFIR/hindsight",
+      "description": "Chrome, Chromium and Firefox browser forensics tool",
       "install": "pip install pyhindsight"
     },
     {
@@ -666,7 +665,7 @@
       "platforms": [
         "web"
       ],
-      "url": "https://binalyze.com",
+      "url": "https://binalyze.ai",
       "description": "Rapid remote forensic acquisition and triage"
     },
     {
@@ -686,8 +685,8 @@
     },
     {
       "number": 46,
-      "symbol": "Zu",
-      "name": "Zui",
+      "symbol": "Tf",
+      "name": "tcpflow",
       "category": "network",
       "license": "os",
       "platforms": [
@@ -695,20 +694,22 @@
         "lin",
         "mac"
       ],
-      "url": "https://zui.brimdata.io",
-      "description": "Desktop app for network data exploration"
+      "url": "https://github.com/simsong/tcpflow",
+      "description": "Rebuilds TCP streams from packet captures"
     },
     {
       "number": 47,
-      "symbol": "St",
-      "name": "Stenographer",
+      "symbol": "Nd",
+      "name": "nfdump",
       "category": "network",
       "license": "os",
       "platforms": [
-        "lin"
+        "lin",
+        "mac"
       ],
-      "url": "https://github.com/google/stenographer",
-      "description": "Full packet capture to disk at scale"
+      "url": "https://github.com/phaag/nfdump",
+      "description": "NetFlow and IPFIX flow capture and analysis",
+      "install": "brew install nfdump"
     },
     {
       "number": 48,
@@ -717,7 +718,8 @@
       "category": "network",
       "license": "os",
       "platforms": [
-        "lin"
+        "lin",
+        "mac"
       ],
       "url": "https://github.com/cisagov/Malcolm",
       "description": "CISA network traffic analysis tool suite"
@@ -835,12 +837,12 @@
       "platforms": [
         "win"
       ],
-      "url": "https://arsenalrecon.com/weapons/image-mounter",
+      "url": "https://arsenalrecon.com/products/arsenal-image-mounter",
       "description": "Mount forensic disk images as drives"
     },
     {
       "number": 73,
-      "symbol": "RX",
+      "symbol": "Re",
       "name": "Reg Explorer",
       "category": "disk",
       "license": "fr",
@@ -852,32 +854,44 @@
     },
     {
       "number": 74,
-      "symbol": "Mf",
-      "name": "MFTECmd",
+      "symbol": "Pl",
+      "name": "Plaso",
       "category": "disk",
-      "license": "fr",
+      "license": "os",
       "platforms": [
-        "win",
         "lin",
         "mac"
       ],
-      "url": "https://github.com/EricZimmerman/MFTECmd",
-      "description": "NTFS Master File Table parser"
+      "url": "https://github.com/log2timeline/plaso",
+      "description": "Super timeline engine for logs and file system artifacts",
+      "install": "docker pull log2timeline/plaso"
     },
     {
       "number": 75,
-      "symbol": "So",
-      "name": "Security Onion",
-      "category": "hybrid",
+      "symbol": "Av",
+      "name": "AVML",
+      "category": "disk",
       "license": "os",
       "platforms": [
         "lin"
       ],
-      "url": "https://securityonionsolutions.com",
-      "description": "Open-source threat hunting and NIDS/NSM platform"
+      "url": "https://github.com/microsoft/avml",
+      "description": "Microsoft memory acquisition tool for Linux"
     },
     {
       "number": 76,
+      "symbol": "So",
+      "name": "Security Onion",
+      "category": "hybrid",
+      "license": "fm",
+      "platforms": [
+        "lin"
+      ],
+      "url": "https://securityonionsolutions.com",
+      "description": "Threat hunting and NIDS/NSM platform"
+    },
+    {
+      "number": 77,
       "symbol": "CF",
       "name": "CrowdStrike",
       "category": "hybrid",
@@ -891,7 +905,7 @@
       "description": "Cloud-native endpoint detection (EDR)"
     },
     {
-      "number": 77,
+      "number": 78,
       "symbol": "CB",
       "name": "Carbon Black",
       "category": "hybrid",
@@ -901,11 +915,11 @@
         "lin",
         "mac"
       ],
-      "url": "https://www.carbonblack.com",
+      "url": "https://www.broadcom.com/products/carbon-black",
       "description": "Endpoint detection and response platform"
     },
     {
-      "number": 78,
+      "number": 79,
       "symbol": "Ox",
       "name": "Oxygen",
       "category": "hybrid",
@@ -913,13 +927,13 @@
       "platforms": [
         "win"
       ],
-      "url": "https://www.oxygenforensics.com",
+      "url": "https://www.oxygenforensics.eu",
       "description": "Mobile forensic investigation suite"
     },
     {
-      "number": 79,
+      "number": 80,
       "symbol": "Lk",
-      "name": "LOKI",
+      "name": "Loki-RS",
       "category": "ir",
       "license": "os",
       "platforms": [
@@ -927,12 +941,12 @@
         "lin",
         "mac"
       ],
-      "url": "https://github.com/Neo23x0/Loki",
+      "url": "https://github.com/Neo23x0/Loki-RS",
       "description": "Simple IOC and YARA rule scanner"
     },
     {
-      "number": 80,
-      "symbol": "Th",
+      "number": 81,
+      "symbol": "Tr",
       "name": "Thor",
       "category": "ir",
       "license": "cm",
@@ -945,20 +959,6 @@
       "description": "Advanced APT and forensic scanner"
     },
     {
-      "number": 81,
-      "symbol": "Cy",
-      "name": "CyLR",
-      "category": "ir",
-      "license": "os",
-      "platforms": [
-        "win",
-        "lin",
-        "mac"
-      ],
-      "url": "https://github.com/orlikoski/CyLR",
-      "description": "Live response forensic artifact collector"
-    },
-    {
       "number": 82,
       "symbol": "Ch",
       "name": "Chainsaw",
@@ -969,7 +969,7 @@
         "lin",
         "mac"
       ],
-      "url": "https://github.com/WithSecureLabs/chainsaw",
+      "url": "https://github.com/WithSecureOpenSource/chainsaw",
       "description": "Rapid Windows event log analysis"
     },
     {
@@ -988,15 +988,17 @@
     },
     {
       "number": 84,
-      "symbol": "DB",
-      "name": "DeepBlueCLI",
+      "symbol": "Zi",
+      "name": "Zircolite",
       "category": "ir",
       "license": "os",
       "platforms": [
-        "win"
+        "win",
+        "lin",
+        "mac"
       ],
-      "url": "https://github.com/sans-blue-team/DeepBlueCLI",
-      "description": "PowerShell-based event log threat hunter"
+      "url": "https://github.com/wagga40/Zircolite",
+      "description": "Sigma-based detection for EVTX, Auditd and Sysmon logs"
     },
     {
       "number": 85,
@@ -1076,6 +1078,18 @@
     },
     {
       "number": 106,
+      "symbol": "Wp",
+      "name": "WinPmem",
+      "category": "disk",
+      "license": "os",
+      "platforms": [
+        "win"
+      ],
+      "url": "https://github.com/Velocidex/WinPmem",
+      "description": "Windows physical memory acquisition tool"
+    },
+    {
+      "number": 107,
       "symbol": "GD",
       "name": "GuardDuty",
       "category": "cloud",
@@ -1087,7 +1101,7 @@
       "description": "AWS intelligent threat detection service"
     },
     {
-      "number": 107,
+      "number": 108,
       "symbol": "Cl",
       "name": "CloudTrail",
       "category": "cloud",
@@ -1099,7 +1113,7 @@
       "description": "AWS API activity logging and auditing"
     },
     {
-      "number": 108,
+      "number": 109,
       "symbol": "Pw",
       "name": "Prowler",
       "category": "cloud",
@@ -1114,9 +1128,9 @@
       "install": "pip install prowler"
     },
     {
-      "number": 109,
-      "symbol": "CQ",
-      "name": "CloudQuery",
+      "number": 110,
+      "symbol": "Lc",
+      "name": "Cloud Forensics",
       "category": "cloud",
       "license": "os",
       "platforms": [
@@ -1124,12 +1138,12 @@
         "lin",
         "mac"
       ],
-      "url": "https://www.cloudquery.io",
-      "description": "Cloud asset inventory and compliance queries",
-      "install": "brew install cloudquery"
+      "url": "https://github.com/google/cloud-forensics-utils",
+      "description": "Forensic evidence collection from AWS, Azure and GCP",
+      "install": "pip install libcloudforensics"
     },
     {
-      "number": 110,
+      "number": 111,
       "symbol": "AH",
       "name": "AzureHound",
       "category": "cloud",
@@ -1139,11 +1153,11 @@
         "lin",
         "mac"
       ],
-      "url": "https://github.com/BloodHoundAD/AzureHound",
-      "description": "Azure AD attack path enumeration"
+      "url": "https://github.com/SpecterOps/AzureHound",
+      "description": "Entra ID and Azure data collector for BloodHound"
     },
     {
-      "number": 111,
+      "number": 112,
       "symbol": "Ro",
       "name": "ROADtools",
       "category": "cloud",
@@ -1154,32 +1168,21 @@
         "mac"
       ],
       "url": "https://github.com/dirkjanm/ROADtools",
-      "description": "Azure AD exploration and forensics",
+      "description": "Entra ID (Azure AD) exploration framework",
       "install": "pip install roadrecon"
     },
     {
-      "number": 112,
+      "number": 113,
       "symbol": "Iv",
       "name": "Invictus IR",
       "category": "cloud",
       "license": "os",
       "platforms": [
-        "web"
+        "win",
+        "lin"
       ],
       "url": "https://github.com/invictus-ir",
-      "description": "Azure and M365 incident response tools"
-    },
-    {
-      "number": 113,
-      "symbol": "Cd",
-      "name": "Cado Response",
-      "category": "cloud",
-      "license": "cm",
-      "platforms": [
-        "web"
-      ],
-      "url": "https://www.cadosecurity.com",
-      "description": "Cloud-native forensics and IR platform"
+      "description": "Cloud incident response tools for M365, Azure, AWS and Google Workspace"
     },
     {
       "number": 114,
@@ -1234,7 +1237,7 @@
     {
       "number": 118,
       "symbol": "Ed",
-      "name": "Elastic EDR",
+      "name": "Elastic Defend",
       "category": "ir",
       "license": "fm",
       "platforms": [
@@ -1256,9 +1259,9 @@
         "lin",
         "mac"
       ],
-      "url": "https://ghidra-sre.org",
+      "url": "https://github.com/NationalSecurityAgency/ghidra",
       "description": "NSA reverse engineering framework",
-      "install": "winget install NationalSecurityAgency.Ghidra"
+      "install": "brew install ghidra"
     },
     {
       "number": 58,
@@ -1403,7 +1406,7 @@
         "mac"
       ],
       "url": "https://github.com/mandiant/capa",
-      "description": "Detect capabilities in executable files",
+      "description": "Detect capabilities in executables (pip install also needs capa-rules)",
       "install": "pip install flare-capa"
     },
     {
@@ -1471,7 +1474,7 @@
       "platforms": [
         "win"
       ],
-      "url": "https://cellebrite.com/en/ufed/",
+      "url": "https://cellebrite.com/en/products/cellebrite-inseyets/ufed/",
       "description": "Mobile device extraction and analysis"
     },
     {
@@ -1486,7 +1489,7 @@
         "mac"
       ],
       "url": "https://github.com/prosch88/UFADE",
-      "description": "Universal forensic acquisition and decoding engine"
+      "description": "Universal Forensic Apple Device Extractor"
     },
     {
       "number": 92,
@@ -1521,14 +1524,14 @@
       "symbol": "Mv",
       "name": "MVT",
       "category": "mobile",
-      "license": "os",
+      "license": "fr",
       "platforms": [
         "win",
         "lin",
         "mac"
       ],
       "url": "https://github.com/mvt-project/mvt",
-      "description": "Mobile verification toolkit for spyware",
+      "description": "Mobile spyware verification toolkit (use WSL on Windows)",
       "install": "pip install mvt"
     },
     {
@@ -1543,7 +1546,7 @@
         "mac"
       ],
       "url": "https://github.com/prosch88/ALEX",
-      "description": "Android logical extraction and analysis tool"
+      "description": "Android Logical Extractor, ADB based acquisition"
     },
     {
       "number": 96,
@@ -1554,20 +1557,22 @@
       "platforms": [
         "win"
       ],
-      "url": "https://www.msab.com/products/xry/",
+      "url": "https://www.msab.com/product/xry-extract/",
       "description": "Mobile device examination platform"
     },
     {
       "number": 97,
-      "symbol": "Mq",
-      "name": "Magnet ACQUIRE",
+      "symbol": "Qf",
+      "name": "androidqf",
       "category": "mobile",
       "license": "fr",
       "platforms": [
-        "win"
+        "win",
+        "lin",
+        "mac"
       ],
-      "url": "https://www.magnetforensics.com/resources/magnet-acquire/",
-      "description": "Mobile and cloud evidence acquisition"
+      "url": "https://github.com/mvt-project/androidqf",
+      "description": "Android forensic acquisition for MVT analysis"
     },
     {
       "number": 98,
@@ -1576,6 +1581,7 @@
       "category": "mobile",
       "license": "os",
       "platforms": [
+        "win",
         "lin",
         "mac"
       ],
@@ -1614,22 +1620,21 @@
     },
     {
       "number": 101,
-      "symbol": "Ap",
-      "name": "APOLLO",
+      "symbol": "Sd",
+      "name": "SAF",
       "category": "mobile",
       "license": "os",
       "platforms": [
-        "win",
         "lin",
         "mac"
       ],
-      "url": "https://github.com/mac4n6/APOLLO",
-      "description": "Apple pattern of life analysis tool"
+      "url": "https://github.com/EC-DIGIT-CSIRC/sysdiagnose",
+      "description": "iOS sysdiagnose parsing and timeline analysis"
     },
     {
       "number": 102,
       "symbol": "GK",
-      "name": "Magnet GrayKey",
+      "name": "Magnet Graykey",
       "category": "mobile",
       "license": "cm",
       "platforms": [
@@ -1698,7 +1703,7 @@
       "platforms": [
         "web"
       ],
-      "url": "https://cloud.google.com/security/products/gemini",
+      "url": "https://cloud.google.com/security/products/security-operations/investigate",
       "description": "Google AI assistant for security operations and threat intelligence",
       "synthetic": true
     },
@@ -1711,7 +1716,7 @@
       "platforms": [
         "win"
       ],
-      "url": "https://www.magnetforensics.com/blog/accelerating-investigations-with-ai-using-magnet-copilot-in-magnet-axiom/",
+      "url": "https://www.magnetforensics.com/magnet-ai/",
       "description": "AI evidence analysis inside Magnet Axiom",
       "synthetic": true
     },
@@ -1731,27 +1736,98 @@
     {
       "number": 125,
       "symbol": "EA",
-      "name": "Elastic AI Assistant",
-      "category": "ai",
-      "license": "fm",
-      "platforms": [
-        "web"
-      ],
-      "url": "https://www.elastic.co/security/ai",
-      "description": "AI assistant for Elastic Security alert triage and workflows",
-      "synthetic": true
-    },
-    {
-      "number": 126,
-      "symbol": "In",
-      "name": "AI Investigator",
+      "name": "Elastic AI Agent",
       "category": "ai",
       "license": "cm",
       "platforms": [
         "web"
       ],
-      "url": "https://www.cadosecurity.com/platform/ai-investigator/",
-      "description": "Cado AI-driven cloud forensics investigation",
+      "url": "https://www.elastic.co/security/ai",
+      "description": "AI agent for Elastic Security alert triage and investigation",
+      "synthetic": true
+    },
+    {
+      "number": 126,
+      "symbol": "Bg",
+      "name": "BelkaGPT",
+      "category": "ai",
+      "license": "cm",
+      "platforms": [
+        "win"
+      ],
+      "url": "https://belkasoft.com/belkagpt",
+      "description": "Offline AI assistant for evidence analysis in Belkasoft X",
+      "synthetic": true
+    },
+    {
+      "number": 127,
+      "symbol": "Ge",
+      "name": "Genesis",
+      "category": "ai",
+      "license": "cm",
+      "platforms": [
+        "web"
+      ],
+      "url": "https://cellebrite.com/en/products/cellebrite-genesis/",
+      "description": "Agentic AI that searches and links digital case evidence",
+      "synthetic": true
+    },
+    {
+      "number": 128,
+      "symbol": "Mu",
+      "name": "Mulder",
+      "category": "ai",
+      "license": "os",
+      "platforms": [
+        "lin"
+      ],
+      "url": "https://github.com/calebevans/mulder",
+      "description": "Autonomous AI agent for disk, memory, network and log forensics",
+      "synthetic": true
+    },
+    {
+      "number": 129,
+      "symbol": "Gp",
+      "name": "GhidraMCP",
+      "category": "ai",
+      "license": "os",
+      "platforms": [
+        "win",
+        "lin",
+        "mac"
+      ],
+      "url": "https://github.com/LaurieWired/GhidraMCP",
+      "description": "Connects AI models to Ghidra for reverse engineering",
+      "synthetic": true
+    },
+    {
+      "number": 130,
+      "symbol": "IM",
+      "name": "IDA MCP",
+      "category": "ai",
+      "license": "os",
+      "platforms": [
+        "win",
+        "lin",
+        "mac"
+      ],
+      "url": "https://docs.hex-rays.com/add-ons/mcp",
+      "description": "Official Hex-Rays server connecting AI agents to IDA",
+      "synthetic": true
+    },
+    {
+      "number": 131,
+      "symbol": "Ra",
+      "name": "REA",
+      "category": "ai",
+      "license": "os",
+      "platforms": [
+        "win",
+        "lin",
+        "mac"
+      ],
+      "url": "https://github.com/morluto/rea",
+      "description": "Local reverse engineering MCP server for binaries, apps and firmware",
       "synthetic": true
     }
   ]

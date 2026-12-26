@@ -23,12 +23,31 @@ SOFTWARE.
 
 
 ===========================================================================
+Which License Covers What
+===========================================================================
+
+The MIT license above covers the program code only: the logic in script.js
+(everything below the "State" line), style.css, the code of the HTML pages
+and the files in scripts/.
+
+The content is licensed under CC BY-NC 4.0, wherever it appears: the tool
+data (everything above the "State" line in script.js, and tools.json), the
+descriptions, the categorization, the layout and the colors of the table,
+and every exported image and PDF.
+
+The font files in assets/fonts are not part of this work. They are Inter,
+copyright The Inter Project Authors, under the SIL Open Font License 1.1,
+see assets/fonts/LICENSE.txt.
+
+
+===========================================================================
 Content, Design & Visual Concept
 ===========================================================================
 
-The table layout, categorization, color scheme, tile groupings, "periodic
-table of DFIR" concept, accompanying graphics (poster artwork, OG image,
-demo media), and overall visual design are licensed under:
+The tool data and descriptions, the table layout, categorization, color
+scheme, tile groupings, "periodic table of DFIR" concept, accompanying
+graphics (poster artwork, handout, OG image, demo media), and overall
+visual design are licensed under:
 
   Creative Commons Attribution-NonCommercial 4.0 International
   (CC BY-NC 4.0)
@@ -54,17 +73,20 @@ the author expressly grants the following to everyone, including people
 working inside commercial companies, banks, vendors, agencies and public
 bodies:
 
-  - Printing the poster and displaying it in your lab, office, SOC,
-    classroom or at a conference stand
+  - Printing the poster and displaying it in your lab, office, SOC or
+    classroom
+  - Displaying the unmodified poster, with credit, at a conference stand,
+    but not as advertising for a product
   - Sharing the files with your colleagues, your team or your students
   - Using the table in internal training, onboarding, playbooks and
     reference material
   - Using it in university teaching, courses, lectures and academic
     presentations
-  - Quoting it, citing it and building further work upon it
+  - Quoting it, citing it and building further non-commercial work upon it,
+    with credit
 
 None of the above counts as commercial use and none of it requires asking
-for permission. Working for a for-profit organisation does not by itself
+for permission. Working for a for-profit organization does not by itself
 make your use commercial: what matters is the purpose of the use, not who
 your employer is.
 
@@ -73,7 +95,9 @@ your employer is.
 Commercial Use, Licensing & Collaboration
 ===========================================================================
 
-The following uses require PRIOR WRITTEN PERMISSION from the author:
+Permission is needed to sell it, to put it in a paid product or commercial
+service, or to use it in marketing. In detail, the following uses require
+PRIOR WRITTEN PERMISSION from the author:
 
   - Commercial use of any kind (resale, paid products, monetized content,
     advertising-supported sites, premium services, etc.)
@@ -90,3 +114,12 @@ For inquiries, please contact:
   LinkedIn:  https://linkedin.com/in/marbekios
 
 All rights not expressly granted above are reserved by the author.
+
+
+===========================================================================
+Names & Trademarks
+===========================================================================
+
+Independent project. Product names and trademarks belong to their owners.
+Listing does not imply affiliation or endorsement. The licenses above do
+not cover those names and trademarks.

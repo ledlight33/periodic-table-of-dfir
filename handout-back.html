@@ -2,39 +2,45 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>THE PERIODIC TABLE OF DFIR - Tool Index (handout reverse)</title>
+    <meta name="viewport" content="width=1587">
+    <title>The Periodic Table of DFIR - Tool index, back of the A3 handout</title>
+    <meta name="description" content="Printable index of every tool in The Periodic Table of DFIR by category, with license and install commands. Back side of the A3 handout.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Share Tech Mono only. See the note in print.html: Google's Inter is a
-         variable font and Chrome cannot embed it in a PDF. -->
+    <!-- Inter comes from the repo, see the note in print.html -->
+    <link rel="stylesheet" href="assets/fonts/inter.css">
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
     /* ============================================================
        REVERSE SIDE OF THE A3 HANDOUT
        Light ground on purpose: dense type reads better on white and
        double sided dark would soak the sheet with ink.
-       Tools are grouped in the same category order as the table.
+       handout-back.html?bleed adds 3 mm on every side for a print shop.
        ============================================================ */
 
-    @page {
-        size: A3 landscape;
-        margin: 0;
-    }
+    @page       { size: 420mm 297mm; margin: 0; }
+    @page bleed { size: 426mm 303mm; margin: 0; }
+    .bleed { page: bleed; }
+    @media print { .bleed .sheet { margin: 3mm 3mm 0; } }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     html, body {
         background: #ffffff;
         color: #1a1d24;
-        font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        /* Inter swaps in a raised hyphen between capitals, and that glyph cannot be
+           searched or copied in the PDF */
+        font-variant-ligatures: no-contextual;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
 
     .sheet {
         width: 420mm;
-        min-height: 297mm;
-        padding: 8mm 10mm 5.5mm;
+        height: calc(297mm - 1px);   /* 1px short, so rounding never starts a third page */
+        padding: 8mm 10mm 6mm;
+        position: relative;
         display: flex;
         flex-direction: column;
     }
@@ -78,31 +84,29 @@
     .lic-key span { display: flex; align-items: center; gap: 1.2mm; }
 
     .dot {
-        width: 2.1mm;
-        height: 2.1mm;
+        width: 8px;
+        height: 8px;          /* whole pixels, or some dots print oval */
         border-radius: 50%;
+        box-shadow: 0 0 0 0.3mm #1a1d24;
         flex-shrink: 0;
         display: inline-block;
     }
 
-    /* ---- Four balanced columns of categories ---- */
+    /* ---- Four columns of categories, see COLUMNS in the script ---- */
     .index {
-        column-count: 4;
-        column-gap: 7mm;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 7mm;
         flex: 1;
     }
 
-    .cat {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        margin-bottom: 2.7mm;
-    }
+    .cat { margin-bottom: 3mm; }
 
     .cat-head {
         display: flex;
         align-items: center;
         gap: 1.6mm;
-        font-size: 3.2mm;
+        font-size: 3.4mm;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.25mm;
@@ -132,21 +136,21 @@
         display: flex;
         align-items: baseline;
         gap: 1.4mm;
-        font-size: 3.05mm;
-        line-height: 1.33;
+        font-size: 3.55mm;
+        line-height: 1.4;
         padding: 0.1mm 0.6mm;
     }
 
     .tool .num {
         min-width: 5.8mm;
-        color: #98a1b0;
-        font-size: 2.55mm;
+        color: #5a6472;
+        font-size: 2.95mm;
         font-variant-numeric: tabular-nums;
         text-align: right;
     }
 
     .tool .sym {
-        min-width: 7.1mm;
+        min-width: 7.7mm;
         font-weight: 800;
         color: #0f1420;
     }
@@ -158,36 +162,50 @@
     /* Install command hangs under its tool */
     .cmd {
         font-family: 'Share Tech Mono', Consolas, monospace;
-        font-size: 2.6mm;
+        font-size: 3mm;
         color: #0d6b8a;
-        margin: 0.1mm 0 0.8mm 14.3mm;
+        margin: 0.1mm 0 0.8mm 16.9mm;
         line-height: 1.25;
         word-break: break-all;
     }
 
-    /* ---- Footer ---- */
-    footer {
+    /* The code for the live table, in the free end of the second column */
+    .live {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 6mm;
+        gap: 4mm;
+        margin-top: 3.4mm;
+        padding: 0.8mm 3mm 0.8mm 1.2mm;
+        border: 0.4mm solid #1976d2;
+        border-radius: 1.5mm;
+    }
+    .live img { width: 34mm; flex-shrink: 0; }   /* the code itself is 28 mm wide */
+    .live strong { display: block; font-size: 4mm; color: #1976d2; margin-bottom: 1mm; }
+    .live p { font-size: 2.9mm; line-height: 1.4; color: #3d4654; }
+
+    /* ---- Footer: the notes run under the first three columns. The name and the
+       LinkedIn code stand in the free end of the fourth one ---- */
+    footer {
+        display: grid;
+        grid-template-columns: 100mm 1fr;
+        gap: 2mm 9mm;
+        align-items: start;
+        margin-right: 101.75mm;      /* one column of the index and one gap */
         border-top: 1.5px solid #c9cfd8;
         padding-top: 2.5mm;
-        margin-top: 3mm;
     }
 
     .foot-note {
-        font-size: 2.5mm;
-        color: #5a6472;
+        font-size: 3.05mm;
+        color: #4d5663;
         line-height: 1.45;
-        max-width: 190mm;
     }
 
     .foot-note strong { color: #1a1d24; }
 
     /* Invitation to the live version, set apart from the instructions */
     .cta {
-        margin-top: 1.4mm;
+        margin-top: 1.6mm;
         padding-left: 2.2mm;
         border-left: 0.7mm solid #1976d2;
         color: #14568f;
@@ -196,27 +214,33 @@
     .cta strong { color: #1976d2; }
 
     .foot-quote {
+        grid-area: 2 / 1 / 3 / 3;   /* centered below the notes */
+        align-self: center;
         font-family: 'Share Tech Mono', Consolas, monospace;
-        font-size: 2.6mm;
+        font-size: 2.9mm;
         letter-spacing: 0.5mm;
         color: #1976d2;
         font-style: italic;
         text-transform: uppercase;
         text-align: center;
-        flex: 1;
     }
 
     .foot-credit {
+        position: absolute;
+        right: 10mm;
+        bottom: 6mm;
+        width: 94.75mm;              /* as wide as a column of the index */
         display: flex;
         align-items: center;
-        gap: 3.5mm;
+        justify-content: flex-end;
+        gap: 5mm;
         text-align: right;
     }
+    .foot-credit img { width: 33mm; display: block; }   /* the code itself is 25 mm wide */
 
-    .foot-credit .who { font-size: 4mm; font-weight: 800; }
-    .foot-credit .links { font-size: 2.6mm; color: #1976d2; margin-top: 0.4mm; }
-    .foot-credit .doi   { font-size: 2.2mm; color: #6b7482; margin-top: 0.6mm; letter-spacing: 0.1mm; }
-    .foot-credit img { width: 26mm; height: 26mm; }
+    .foot-credit .who { font-size: 5mm; font-weight: 800; }
+    .foot-credit .links { font-size: 2.9mm; color: #1976d2; margin-top: 0.8mm; line-height: 1.45; }
+    .foot-credit .doi { font-size: 2.5mm; color: #5a6472; margin-top: 1mm; }
     </style>
 </head>
 <body>
@@ -233,70 +257,78 @@
 
         <footer>
             <div class="foot-note">
-                <strong>How to read it:</strong> the front of this sheet is the table, colour coded by category.
-                Here every tile is listed in the same order, with its number, symbol and full name.
+                <strong>How to read it:</strong> the front is the table, color-coded by category.
+                Here the tools are grouped by category, each with its tile number, symbol and name.
                 Commands in blue install the tool directly.
+            </div>
+            <div class="foot-note">
+                <strong>Use it at work freely:</strong> printing, sharing with your team, internal training and
+                teaching need no permission. Permission is needed to sell it, to put it in a paid product or
+                commercial service, or to use it in marketing. License: CC BY-NC 4.0.
                 <div class="cta">
-                    Don't stop at paper. The full interactive table is at
-                    <strong>ledlight33.github.io/periodic-table-of-dfir</strong>
-                    with live search, category filters and a tooltip on every tool.
-                    Source and updates on GitHub.
-                    <br><strong>Use it at work freely:</strong> printing, sharing with your team, internal
-                    training and teaching need no permission. Only selling or bundling it into a paid
-                    product does.
+                    Independent project. Product names and trademarks belong to their owners.
+                    Listing does not imply affiliation or endorsement.
                 </div>
             </div>
             <div class="foot-quote">"What our eyes can see is not the measure of all things."</div>
             <div class="foot-credit">
                 <div>
                     <div class="who">Marino Bekios</div>
-                    <div class="links">marinobekios.com &nbsp;&middot;&nbsp; linkedin.com/in/marbekios</div>
+                    <div class="links">marinobekios.com<br>linkedin.com/in/marbekios</div>
                     <div class="doi">doi.org/10.5281/zenodo.22667666</div>
                 </div>
-                <img src="assets/qr-linkedin.png" alt="LinkedIn QR code">
+                <img src="assets/qr-linkedin-print.png" alt="QR code to linkedin.com/in/marbekios">
             </div>
         </footer>
     </div>
 
-    <!-- Data comes from the same source the table uses, so this sheet can never drift -->
+    <!-- Data comes from the same source the table uses. The exported PDF has to be rebuilt after a change. -->
     <script src="script.js"></script>
     <script>
     (function () {
-        // Print friendly license colours. The table's own palette is tuned for a
-        // dark ground (open source is white there) and would vanish on paper.
-        const LIC_PRINT = {
-            os:  { label: 'Open Source', color: '#2e7d32' },
-            fr:  { label: 'Free',        color: '#546e7a' },
-            fm:  { label: 'Freemium',    color: '#ef6c00' },
-            cm:  { label: 'Commercial',  color: '#c62828' },
-            std: { label: 'Standard',    color: '#1565c0' }
-        };
-        // Categories whose bar colour is too light for white lettering
-        const LIGHT_BARS = new Set(['logti', 'ai', 'hybrid']);
+        document.body.classList.toggle('bleed', new URLSearchParams(location.search).has('bleed'));
 
         const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
-        document.getElementById('licKey').innerHTML = Object.values(LIC_PRINT)
+        document.getElementById('licKey').innerHTML = Object.values(LICENSE)
             .map(l => `<span><i class="dot" style="background:${l.color}"></i>${l.label}</span>`)
             .join('');
 
         const index = document.getElementById('index');
         let total = 0, withCmd = 0;
 
-        Object.entries(CATEGORIES).forEach(([key, cat]) => {
+        // Same order as the legend on the front. Only the AI tools move up, so the
+        // columns end at about the same height.
+        const COLUMNS = [
+            ['framework', 'disk', 'hybrid'],
+            ['network', 'ir'],
+            ['cloud', 'logti', 'ai'],
+            ['malware', 'mobile']
+        ];
+
+        COLUMNS.forEach(keys => {
+            const column = document.createElement('div');
+            index.appendChild(column);
+            keys.forEach(key => column.appendChild(categoryBlock(key)));
+            if (keys.includes('ir')) column.insertAdjacentHTML('beforeend',
+                '<div class="live"><img src="assets/qr-table.svg" alt="QR code to the interactive table"><p><strong>Open the interactive table</strong>' +
+                "Don't stop at paper: live search, category filters and a tooltip on every tool.</p></div>");
+        });
+
+        function categoryBlock(key) {
+            const cat = CATEGORIES[key];
             const tools = ELEMENTS.filter(e => e.cat === key).sort((a, b) => a.n - b.n);
-            if (!tools.length) return;
             total += tools.length;
 
             const block = document.createElement('section');
             block.className = 'cat';
             block.innerHTML =
-                `<div class="cat-head${LIGHT_BARS.has(key) ? ' on-light' : ''}${key === 'ai' ? ' synthetic' : ''}" style="background:${cat.color}">` +
+                `<div class="cat-head${DARK_TEXT.has(key) ? ' on-light' : ''}${key === 'ai' ? ' synthetic' : ''}" style="background:${cat.color}">` +
                     `${esc(cat.name)}<span class="count">${tools.length}</span>` +
                 `</div>` +
                 tools.map(t => {
                     if (t.install) withCmd++;
-                    const lic = LIC_PRINT[t.l];
+                    const lic = LICENSE[t.l];
                     return `<div class="tool">` +
                                `<span class="num">${t.n}</span>` +
                                `<span class="sym">${esc(t.s)}</span>` +
@@ -305,12 +337,12 @@
                            `</div>` +
                            (t.install ? `<div class="cmd">${esc(t.install)}</div>` : '');
                 }).join('');
-            index.appendChild(block);
-        });
+            return block;
+        }
 
         document.getElementById('subtitle').textContent =
             `${total} tools across ${Object.keys(CATEGORIES).length} categories  ·  ` +
-            `${withCmd} with one line install commands  ·  v1.3.1  ·  ledlight33.github.io/periodic-table-of-dfir`;
+            `${withCmd} with one-line install commands  ·  v1.3.2  ·  ledlight33.github.io/periodic-table-of-dfir`;
     })();
     </script>
 </body>

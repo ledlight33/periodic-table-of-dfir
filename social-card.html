@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <title>The Periodic Table of DFIR - share image</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+    /* ============================================================
+       SHARE IMAGE, 1200 x 630 (1.91:1), exported at double size as
+       assets/og-image.png by scripts/export-print.py.
+       LinkedIn, Slack and others show it about 500 px wide, so there are
+       no tool names, and the title sits in the gap of the table.
+       ============================================================ */
+    html, body { width: 1200px; height: 630px; overflow: hidden !important; }
+
+    .card {
+        height: 630px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 1;
+    }
+
+    .periodic-table {
+        width: auto;
+        min-width: 0;
+        gap: 4px;
+        grid-template-columns: repeat(18, 55px);
+        grid-template-rows: repeat(7, 55px) 9px repeat(3, 55px);
+    }
+
+    .element { padding: 0; cursor: default; }
+    .element.synthetic { animation: none; box-shadow: none; }
+    .element .symbol { font-size: 25px; }
+    .element .number,
+    .element .license-dot,
+    .element .name,
+    .table-key { display: none; }
+    .row-marker .symbol { font-size: 14px !important; white-space: nowrap; }
+
+    .card-title {
+        grid-area: 1 / 2 / 2 / 18;
+        place-self: center;
+        font-size: 50px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: #fff;
+    }
+
+    .card-title .accent { color: #42A5F5; }
+
+    .card-text {
+        grid-area: 2 / 3 / 4 / 13;
+        place-self: center;
+        text-align: center;
+        line-height: 1.4;
+        font-size: 23px;
+        font-weight: 600;
+        color: #d5dbe6;
+    }
+
+    .card-text .by { font-size: 21px; color: #fff; }
+    .card-text .url { font-size: 19px; color: #42A5F5; }
+    </style>
+</head>
+<!-- "static" = finished table: the 119+ row stays open and nothing is clickable (see script.js) -->
+<body data-edition="static">
+    <div class="card">
+        <div class="periodic-table" id="table">
+            <h1 class="card-title">The Periodic Table of <span class="accent">DFIR</span></h1>
+            <div class="card-text">
+                <p>131 digital forensics and incident response tools</p>
+                <p class="by">by Marino Bekios</p>
+                <p class="url">ledlight33.github.io/periodic-table-of-dfir</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

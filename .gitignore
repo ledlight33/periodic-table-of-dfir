@@ -49,3 +49,6 @@ build/
 *.bak
 *.tmp
 Untitled.*
+
+# --- Output of scripts/export-print.py, copied into assets/ by hand ---
+export/

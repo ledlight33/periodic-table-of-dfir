@@ -7,18 +7,25 @@
     <meta name="description" content="The definitive visual reference for Digital Forensics & Incident Response. 118 tools across 9 categories plus a synthetic-elements row of AI DFIR tools - disk, memory, network, malware, mobile, cloud, IR, frameworks, hybrid platforms, and AI.">
     <meta name="author" content="Marino Bekios">
     <meta name="keywords" content="DFIR, digital forensics, incident response, cybersecurity, periodic table, forensic tools, malware analysis, threat intelligence">
+    <meta name="theme-color" content="#0f0f1f">
+    <link rel="canonical" href="https://ledlight33.github.io/periodic-table-of-dfir/">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23AB47BC'/%3E%3Ctext x='16' y='22.5' font-family='Segoe UI,Arial,sans-serif' font-size='19' font-weight='800' fill='white' text-anchor='middle'%3EDf%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
     <!-- Open Graph / LinkedIn / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ledlight33.github.io/periodic-table-of-dfir/">
     <meta property="og:title" content="The Periodic Table of DFIR">
-    <meta property="og:description" content="118 essential tools for Digital Forensics & Incident Response, organized like the periodic table. By Marino Bekios.">
+    <meta property="og:description" content="118 essential tools for Digital Forensics & Incident Response plus 13 AI tools, organized like the periodic table. By Marino Bekios.">
     <meta property="og:image" content="https://ledlight33.github.io/periodic-table-of-dfir/assets/og-image.png">
+    <meta property="og:image:width" content="2400">
+    <meta property="og:image:height" content="1260">
+    <meta property="og:image:alt" content="The Periodic Table of DFIR: 118 digital forensics and incident response tools arranged like the periodic table, plus a row of AI tools">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The Periodic Table of DFIR">
-    <meta name="twitter:description" content="118 essential tools for Digital Forensics & Incident Response.">
+    <meta name="twitter:description" content="118 essential tools for Digital Forensics & Incident Response plus 13 AI tools.">
     <meta name="twitter:image" content="https://ledlight33.github.io/periodic-table-of-dfir/assets/og-image.png">
 
     <link rel="stylesheet" href="style.css">
@@ -26,54 +33,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 
-    <!-- =====================================================
-         INDEX-ONLY: Matrix rain + scan-line atmospheric layer
-         (Not loaded by print.html or poster.html)
-         ===================================================== -->
     <style>
-        /* Hide the existing circuit-board pattern on index - matrix replaces it */
-        body::before { display: none !important; }
-
-        #matrix-rain {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            opacity: 0.42;
-            pointer-events: none;
-        }
-
-        .scan-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-        .scan-line {
-            position: absolute;
-            left: 0;
-            right: 0;
-            height: 1.5px;
-            background: linear-gradient(90deg,
-                transparent 0%,
-                rgba(0, 200, 255, 0.25) 25%,
-                rgba(0, 230, 255, 0.55) 50%,
-                rgba(0, 200, 255, 0.25) 75%,
-                transparent 100%);
-            /* 16-second cycle: ~11s slow sweep top→bottom, ~5s invisible pause before next */
-            animation: scanMove 16s ease-in-out infinite;
-        }
-        @keyframes scanMove {
-            0%   { top: 0;     opacity: 0; }
-            4%   { opacity: 1; }
-            70%  { top: 100%;  opacity: 1; }
-            74%  { top: 100%;  opacity: 0; }
-            100% { top: 100%;  opacity: 0; }
-        }
-
-        /* Resolution hint - only shows on smaller screens, hidden on full desktop */
+        /* Hint for upright phones, only where the full table really fits sideways */
         .resolution-hint {
             display: none;
             margin-top: 6px;
@@ -82,8 +43,19 @@
             font-style: italic;
             letter-spacing: 0.5px;
         }
-        @media (max-width: 1280px) {
-            .resolution-hint { display: block; }
+        @media (hover: none) and (max-width: 719px) and (orientation: portrait) and (min-device-height: 720px) {
+            .resolution-hint { display: block; color: #8fd3ff; }
+        }
+
+        /* A second line of a name hangs below, so all symbols of a row stay on one line */
+        @media (min-width: 981px) {
+            .element:not(.row-marker) { justify-content: flex-start; padding-top: calc(var(--tile) * 0.285); }
+        }
+        /* Sideways phones: a name would be under 6 px, so the symbol gets the room. A tap shows the details. */
+        @media (min-width: 720px) and (max-width: 980px) {
+            .element:not(.row-marker) .name { display: none; }
+            .element:not(.row-marker) .symbol { font-size: calc(var(--tile) * 0.38); }
+            .element .license-dot { width: 6px; height: 6px; top: 3px; right: 3px; }
         }
 
         /* Atmospheric quote - sits in the footer row between print button and author info */
@@ -91,7 +63,7 @@
             font-family: 'Share Tech Mono', Consolas, monospace;
             font-size: 12px;
             letter-spacing: 2.5px;
-            color: rgba(0, 195, 255, 0.45);
+            color: rgba(0, 195, 255, 0.75);
             font-style: italic;
             text-transform: uppercase;
             text-align: center;
@@ -107,35 +79,192 @@
             .wallpaper-quote { display: none; }
         }
 
+        /* Equal tracks left and right keep the quote in the middle */
+        @media (min-width: 1200px) { .footer-left, .footer-right { flex: 1 1 0; } .footer-right { display: flex; justify-content: flex-end; } .footer-info-group { gap: 12px; } .footer-text { white-space: nowrap; } .wallpaper-quote { padding: 0; letter-spacing: 2px; } }
+
         /* Respect users who prefer reduced motion */
-        @media (prefers-reduced-motion: reduce) {
-            .scan-line { animation: none; display: none; }
+
+        /* The page may scroll at every window height, or a tall narrow window
+           would cut off the end of the footer */
+        html, body { overflow-x: hidden; overflow-y: auto; }
+
+        /* Search result line: read out by screen readers, seen only when nothing matches */
+        .table-wrapper { position: relative; }
+        .search-status {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+        .search-status.visible {
+            width: max-content;
+            max-width: 90%;
+            height: auto;
+            clip-path: none;
+            white-space: normal;
+            top: 38%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            padding: 14px 24px;
+            background: #1e1e1e;
+            border: 1px solid #3a3a3a;
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        @media (max-width: 1200px) {
+            /* One solid button instead of torn pieces when its label needs two lines */
+            .print-btn-magenta { display: inline-block; text-align: center; }
+
+            /* The third column needs the same tooltip side as the first two */
+            .element[data-col="3"] .tooltip { left: 0; transform: none; }
+            .element[data-col="3"] .tooltip::after { left: 15px; transform: none; }
+        }
+
+        /* Tablets and sideways phones: "57-71" and "89-103" have to fit a smaller tile */
+        @media (max-width: 1024px) {
+            .row-marker .symbol { font-size: calc(var(--tile) * 0.24) !important; white-space: nowrap; }
+            .row-marker .name { font-size: calc(var(--tile) * 0.15) !important; }
+        }
+
+        /* ============================================================
+           PHONES AND NARROW WINDOWS (under 720px)
+           The 18 columns no longer fit, so the tiles flow in a compact grid.
+           Every category stays together, in the order of the legend. Turned
+           sideways, most phones show the real table. "screen" keeps this
+           block out of print.
+           ============================================================ */
+        @media screen and (max-width: 719px) {
+            .container { padding: 14px 12px; }
+
+            .periodic-table {
+                grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+                grid-template-rows: none;
+                grid-auto-rows: 66px;
+                gap: 4px;
+                min-width: 0;
+                width: 100%;
+            }
+            .element { grid-area: auto !important; order: var(--flow); aspect-ratio: auto; padding: 8px 2px 2px; }
+            .element:not(.row-marker) { justify-content: flex-start; padding-top: 17px; }
+            .stats-badge { text-wrap: balance; }
+            .stats-badge span { white-space: nowrap; }
+            .element:hover { transform: none; }
+            .element.dimmed,
+            .row-marker:not(.ai-toggle) { display: none; }
+            .element .symbol { font-size: 1.15rem; }
+            .element .name { display: block; font-size: 0.6rem; }
+            .element .number { font-size: 0.55rem; }
+            .ai-toggle .symbol { font-size: 1.05rem !important; }
+            .ai-toggle .name { font-size: 0.62rem !important; }
+
+            .table-key { grid-area: auto / 1 / auto / -1 !important; order: -1; }
+            .key-svg { display: none; }
+            .key-compact {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px 14px;
+                font-size: 0.75rem;
+                color: #ccc;
+            }
+            .key-compact span { display: flex; align-items: center; gap: 6px; }
+            .key-compact i { width: 10px; height: 10px; border-radius: 50%; }
+
+            .search-status.visible { position: static; transform: none; margin: 24px auto; }
+            .table-wrapper:has(.search-status.visible) { display: block; }
+
+            /* Under 16px iPhones zoom in when the box gets the focus */
+            #search { font-size: 16px; }
+
+            .footer-content { flex-direction: column; gap: 16px; }
+            .footer-text { text-align: center; }
+            .footer-terms { margin-top: 18px; justify-content: center; text-align: center; }
+            .footer-more { justify-content: center; }
+            .footer-more a { padding: 6px 0; }
+            .footer-qr-static-index { display: none; }
+        }
+
+        /* ============================================================
+           TOUCH SCREENS AND NARROW WINDOWS: details in a bottom panel
+           There is no hover on touch. The first tap opens the panel and the
+           second one, or "Open website", leads to the tool (see script.js).
+           ============================================================ */
+        @media (hover: none), screen and (max-width: 719px) {
+            .element .tooltip {
+                position: fixed;
+                top: auto !important;
+                right: 12px !important;
+                bottom: 12px !important;
+                left: 12px !important;
+                transform: none !important;
+                max-width: 480px;
+                max-height: calc(100vh - 24px);
+                margin: 0 auto;
+                padding: 16px;
+                overflow-y: auto;
+                border-color: var(--cat-color);
+                box-shadow: 0 0 40px 10px rgba(0, 0, 0, 0.8);
+            }
+            .element .tooltip::before,
+            .element .tooltip::after { display: none; }
+            .element:hover .tooltip { pointer-events: auto; }
+            .tooltip-install code { white-space: normal; overflow-wrap: anywhere; }
+        }
+        @media (hover: none) {
+            .element:hover { transform: none; box-shadow: none; }
+            .element:hover:not(.tip-open) .tooltip { display: none; }
+        }
+        .element.tip-open { outline: 2px solid #fff; outline-offset: 1px; }
+        .element.tip-open .tooltip-close {
+            display: block;
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            padding: 8px 10px;
+            font-size: 1rem;
+            line-height: 1;
+            color: #aaa;
+        }
+        .element.tip-open .tooltip-open {
+            display: block;
+            margin-top: 12px;
+            padding: 11px;
+            border-radius: 6px;
+            background: #42A5F5;
+            color: #0f0f1f;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-align: center;
         }
     </style>
 </head>
 <body>
-    <!-- Matrix rain background (index only) -->
-    <canvas id="matrix-rain" aria-hidden="true"></canvas>
-    <div class="scan-overlay" aria-hidden="true"><div class="scan-line"></div></div>
 
     <div class="container">
         <header>
             <h1>The Periodic Table of <span class="accent">DFIR</span></h1>
             <p class="subtitle">The Definitive Reference for Digital Forensics & Incident Response Tools</p>
-            <p class="stats-badge">118 Tools + 8 Synthetic | 9 Categories + AI | 67 Open Source</p>
-            <p class="version">v1.3.1</p>
-            <p class="resolution-hint">💡 Best viewed on a wider screen, some tool names and tooltips are hidden at this size</p>
+            <p class="stats-badge"><span>118 Tools + 13 Synthetic</span> | <span>9 Categories + AI</span> | <span>64 Open Source</span></p>
+            <p class="version">v1.3.2</p>
+            <p class="resolution-hint">Turn your phone sideways for the full periodic table</p>
         </header>
 
         <div class="controls">
             <div class="search-wrapper">
-                <input type="text" id="search" placeholder="Search by name, symbol, or category..." autocomplete="off" spellcheck="false">
+                <input type="text" id="search" placeholder="Search by name, symbol, or category..." aria-label="Search tools by name, symbol or category" autocomplete="off" spellcheck="false">
                 <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
             </div>
-            <div class="filter-buttons" id="filters"></div>
+            <div class="filter-buttons" id="filters" role="group" aria-label="Filter by category"></div>
         </div>
 
         <div class="table-wrapper">
+            <p class="search-status" id="searchStatus" role="status"></p>
             <div class="periodic-table" id="table"></div>
         </div>
 
@@ -145,7 +274,7 @@
             <div class="footer-content">
                 <div class="footer-left">
                     <a href="print.html" target="_blank" class="print-btn-magenta">
-                        🖨️ CLICK FOR PRINTABLE VERSION
+                        PRINT OR DOWNLOAD THE POSTER
                     </a>
                 </div>
                 <div class="wallpaper-quote" aria-hidden="true">"What our eyes can see is not the measure of all things."</div>
@@ -159,71 +288,20 @@
                                 <a href="https://linkedin.com/in/marbekios" target="_blank">linkedin.com/in/marbekios</a>
                             </p>
                         </div>
-                        <img src="assets/qr-linkedin.png" class="footer-qr-static-index" style="width: 110px; height: 110px;" alt="LinkedIn QR">
+                        <img src="assets/qr-linkedin-small.png" class="footer-qr-static-index" style="width: 110px; height: 110px;" alt="LinkedIn QR">
                     </div>
                 </div>
             </div>
+            <div class="footer-terms">
+                <p>CC BY-NC 4.0, free to print and use at work. Independent project. Product names and trademarks belong to their owners. Listing does not imply affiliation or endorsement.</p>
+                <p class="footer-more">
+                    <a href="https://github.com/ledlight33/periodic-table-of-dfir/issues" target="_blank" rel="noopener">Suggest a tool or report an error</a>
+                    <a href="tools.json" target="_blank">Data (JSON)</a>
+                    <a href="https://doi.org/10.5281/zenodo.22667666" target="_blank" rel="noopener">Cite (DOI)</a>
+                </p>
+            </div>
         </footer>
     </div>
-
-    <!-- Matrix rain renderer (index only). Lightweight: pauses when tab hidden,
-         responds to viewport resize, stops if user prefers reduced motion. -->
-    <script>
-    (function () {
-        const canvas = document.getElementById('matrix-rain');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        const FONT_SIZE = 15;
-        let W, H, COLS, drops, speed, bright, timer = null;
-
-        function resize() {
-            W = canvas.width  = window.innerWidth;
-            H = canvas.height = window.innerHeight;
-            COLS = Math.floor(W / FONT_SIZE);
-            drops  = Array.from({ length: COLS }, () => Math.random() * (H / FONT_SIZE));
-            speed  = Array.from({ length: COLS }, () => 0.18 + Math.random() * 0.42);  // was 0.4-1.3, now 0.18-0.6 (≈50% slower)
-            bright = Array.from({ length: COLS }, () => 0.30 + Math.random() * 0.50);
-            ctx.font = FONT_SIZE + 'px "Share Tech Mono", Consolas, monospace';
-        }
-
-        function draw() {
-            // Trail effect - semi-transparent fill matching body background colour
-            ctx.fillStyle = 'rgba(15, 15, 31, 0.07)';
-            ctx.fillRect(0, 0, W, H);
-
-            for (let i = 0; i < COLS; i++) {
-                const x = i * FONT_SIZE;
-                const y = drops[i] * FONT_SIZE;
-                const bit = Math.random() > 0.5 ? '1' : '0';
-                const alpha = bright[i] * (0.8 + Math.random() * 0.2);
-
-                ctx.fillStyle = 'rgba(0, 195, 255, ' + Math.min(1, alpha * 1.3) + ')';
-                ctx.fillText(bit, x, y);
-
-                drops[i] += speed[i];
-                if (y > H && Math.random() > 0.972) {
-                    drops[i] = Math.random() * -30;
-                    bright[i] = 0.30 + Math.random() * 0.48;
-                    speed[i]  = 0.18 + Math.random() * 0.42;
-                }
-            }
-        }
-
-        function start() { if (!timer) timer = setInterval(draw, 50); }
-        function stop()  { if (timer) { clearInterval(timer); timer = null; } }
-
-        resize();
-        window.addEventListener('resize', resize);
-        document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
-
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            // Single static frame for users who prefer no motion
-            for (let i = 0; i < 40; i++) draw();
-        } else {
-            start();
-        }
-    })();
-    </script>
 
     <script src="script.js"></script>
 </body>

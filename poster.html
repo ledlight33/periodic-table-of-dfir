@@ -4,11 +4,12 @@
     <meta charset="UTF-8">
     <!-- Fixed 3840px viewport - do NOT change this -->
     <meta name="viewport" content="width=3840">
-    <title>THE PERIODIC TABLE OF DFIR - 4K Poster Export</title>
+    <title>The Periodic Table of DFIR - 4K image</title>
+    <meta name="description" content="Source page for the 4K image of The Periodic Table of DFIR, 3840 pixels wide.">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
 
     /* ============================================================
@@ -142,10 +143,11 @@
     }
 
     .element .license-dot {
-        width: 14px;
-        height: 14px;
-        top: 5px;
-        right: 6px;
+        width: 18px;
+        height: 18px;
+        top: 9px;
+        right: 9px;
+        box-shadow: 0 0 0 3px #0f0f1f;
     }
 
     /* ---- Key / SVG legend tile ---- */
@@ -206,8 +208,7 @@
         font-style: italic;
         text-transform: uppercase;
         text-shadow: 0 0 12px rgba(0, 200, 255, 0.25);
-        flex: 1;
-        align-self: center;
+        white-space: nowrap;
     }
 
     /* Hide the web-only print button */
@@ -217,8 +218,16 @@
     }
 
     .footer-content {
-        justify-content: flex-end;
+        display: flex;
+        align-items: center;
+        gap: 40px;
         max-width: none;
+    }
+
+    .footer-right {
+        flex: 1;
+        display: flex;
+        justify-content: flex-end;
     }
 
     .footer-info-group {
@@ -244,10 +253,28 @@
         text-decoration: none;
     }
 
-    .footer-qr-static-index {
-        width: 180px !important;
-        height: 180px !important;
+    /* Same place and size as on the printed poster, a little smaller than 2 x 2 tiles */
+    .poster-qr { grid-area: 9 / 1 / 12 / 3; width: 90%; margin-top: 3.6%; }
+    .poster-qr img { display: block; width: 100%; border-radius: 5px; }
+    .poster-qr p {
+        margin-top: 18px;
+        text-align: center;
+        font-size: 0.82rem;  /* 36px */
+        font-weight: 700;
+        line-height: 1.25;
+        color: #fff;
+        white-space: nowrap;
     }
+    .poster-qr span { color: #42A5F5; }
+
+    .poster-about {
+        flex: 1;
+        font-size: 0.5rem;
+        line-height: 1.5;
+        color: #8a97a8;
+    }
+
+    .poster-about strong { color: #42A5F5; font-size: 0.65rem; font-weight: 600; }
 
     /* ---- Ensure colors print fully ---- */
     * {
@@ -298,33 +325,41 @@
 
     </style>
 </head>
-<body>
+<!-- "static" = finished table: the 119+ row stays open and nothing is clickable (see script.js) -->
+<body data-edition="static">
 
     <!-- Capture instructions overlay (visible only at screen width < 3840) -->
     <div id="capture-hint">
         <button class="close-btn" id="capture-hint-close" aria-label="Close" title="Close">✕</button>
         📸 <strong>To export as 4K PNG:</strong><br>
         1. F12 → toggle Device Toolbar (Ctrl+Shift+M)<br>
-        2. Set Width = <strong>3840</strong>, Height = <strong>2160</strong><br>
+        2. Set Width = <strong>3840</strong>, Height = <strong>2160</strong>, DPR = <strong>1</strong><br>
         3. Ctrl+Shift+P → type <strong>Capture full size screenshot</strong><br>
-        4. PNG saved automatically to Downloads
+        4. The PNG is 3840 wide and as tall as the page
     </div>
 
     <div class="container">
         <header>
             <h1>The Periodic Table of <span class="accent">DFIR</span></h1>
             <p class="subtitle">The Definitive Reference for Digital Forensics &amp; Incident Response Tools</p>
-            <p class="stats-badge">118 Tools + 8 Synthetic &nbsp;|&nbsp; 9 Categories + AI &nbsp;|&nbsp; 67 Open Source &nbsp;|&nbsp; v1.3.1</p>
+            <p class="stats-badge">118 Tools + 13 Synthetic &nbsp;|&nbsp; 9 Categories + AI &nbsp;|&nbsp; 64 Open Source &nbsp;|&nbsp; v1.3.2</p>
         </header>
 
         <div class="table-wrapper">
-            <div class="periodic-table" id="table"></div>
+            <div class="periodic-table" id="table">
+                <div class="poster-qr"><img src="assets/qr-table.svg" alt="QR code to the interactive table"><p>Scan for the<br><span>interactive table</span></p></div>
+            </div>
         </div>
 
         <div class="legend" id="legend"></div>
 
         <footer>
             <div class="footer-content">
+                <div class="poster-about">
+                    <strong>ledlight33.github.io/periodic-table-of-dfir</strong><br>
+                    CC BY-NC 4.0, free to print and use at work. Independent project. Product names and trademarks<br>
+                    belong to their owners. Listing does not imply affiliation or endorsement.
+                </div>
                 <div class="poster-quote">"What our eyes can see is not the measure of all things."</div>
                 <div class="footer-right">
                     <div class="footer-info-group">
@@ -336,9 +371,6 @@
                                 <a href="https://linkedin.com/in/marbekios">linkedin.com/in/marbekios</a>
                             </p>
                         </div>
-                        <img src="assets/qr-linkedin.png"
-                             class="footer-qr-static-index"
-                             alt="LinkedIn QR Code">
                     </div>
                 </div>
             </div>
@@ -346,15 +378,6 @@
     </div>
 
     <script src="script.js"></script>
-
-    <script>
-        // Poster: synthetic AI row always expanded, no toggle arrow
-        document.addEventListener('DOMContentLoaded', () => {
-            setAIExpanded(true);
-            const lbl = document.querySelector('.ai-toggle-label');
-            if (lbl) lbl.textContent = 'AI·SYN';
-        });
-    </script>
 
     <script>
         // Show the hint banner only when the screen is narrower than the canvas

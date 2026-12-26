@@ -1,0 +1,8 @@
+/* Inter 4.1, https://github.com/rsms/inter, SIL Open Font License 1.1 (LICENSE.txt).
+   One file per weight on purpose: Chrome cannot embed the variable version of the
+   font in a PDF, it falls back to Type3 glyph drawings, which print soft. */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('Inter-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; src: url('Inter-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; src: url('Inter-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url('Inter-Bold.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; src: url('Inter-ExtraBold.woff2') format('woff2'); }

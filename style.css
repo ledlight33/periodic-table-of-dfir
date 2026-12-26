@@ -4,7 +4,7 @@
     box-sizing: border-box;
 }
 
-/* Block overflow at the document root too — body alone isn't enough,
+/* Block overflow at the document root too, body alone isn't enough:
    the <html> element can still flash scrollbars during hover transitions
    when the transformed tile briefly extends past the viewport. */
 html {
@@ -18,7 +18,7 @@ body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
-    /* Block both axes — content is sized to fit the viewport via the tile calc,
+    /* Block both axes: content is sized to fit the viewport via the tile calc,
        and this prevents transient scrollbars from hover transforms (scale 1.2). */
     overflow: hidden;
 }
@@ -37,11 +37,9 @@ body::before {
         /* Horizontal traces */
         linear-gradient(0deg, transparent 49.5%, rgba(255,255,255,0.04) 49.5%, rgba(255,255,255,0.04) 50.5%, transparent 50.5%),
         /* Vertical traces */
-        linear-gradient(90deg, transparent 49.5%, rgba(255,255,255,0.04) 49.5%, rgba(255,255,255,0.04) 50.5%, transparent 50.5%),
-        /* Diagonal accents */
-        radial-gradient(circle 2px, rgba(255,255,255,0.06) 1px, transparent 1px);
-    background-size: 120px 120px, 120px 120px, 60px 60px;
-    background-position: 30px 30px, 30px 30px, 0 0;
+        linear-gradient(90deg, transparent 49.5%, rgba(255,255,255,0.04) 49.5%, rgba(255,255,255,0.04) 50.5%, transparent 50.5%);
+    background-size: 120px 120px;
+    background-position: 30px 30px;
 }
 
 .container {
@@ -85,7 +83,7 @@ header .accent {
 }
 
 .version {
-    color: #777;
+    color: #999;
     font-size: 0.7rem;
     margin-top: 4px;
     font-weight: 500;
@@ -107,7 +105,7 @@ header .accent {
 
 #search {
     background: #141428;
-    border: 1px solid #2a2a2a;
+    border: 1px solid #5b6478;
     color: #fff;
     padding: 10px 36px 10px 18px;
     border-radius: 8px;
@@ -123,7 +121,8 @@ header .accent {
 }
 
 #search::placeholder {
-    color: #555;
+    color: #8a97a8;
+    opacity: 1;
 }
 
 .search-clear {
@@ -243,29 +242,24 @@ header .accent {
     position: absolute;
     top: 3px;
     left: 4px;
-    font-size: 0.5rem;
-    font-weight: 400;
-    opacity: 0.75;
+    font-size: 0.56rem;
+    font-weight: 500;
     line-height: 1;
 }
 
 .element .symbol {
-    font-size: 1.3rem;
+    font-size: min(1.3rem, calc(var(--tile, 75px) * 0.3));
     font-weight: 800;
     line-height: 1.1;
 }
 
 .element .name {
-    font-size: 0.5rem;
-    font-weight: 500;
+    font-size: clamp(8px, calc(var(--tile, 75px) * 0.128), 0.6rem);   /* follows the tile */
+    font-weight: 600;
     text-align: center;
-    line-height: 1.1;
-    opacity: 0.9;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.15;
     max-width: 100%;
-    padding: 0 2px;
+    padding: 0 1px;
 }
 
 /* License dot */
@@ -276,7 +270,7 @@ header .accent {
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    box-shadow: 0 0 0 0.5px rgba(255,255,255,0.3), 0 0 0 1px rgba(0,0,0,0.2);
+    box-shadow: 0 0 0 1.5px #0f0f1f;   /* an edge that shows on every tile color */
 }
 
 /* Dark text for yellow/amber category */
@@ -316,9 +310,28 @@ header .accent {
     border-top-color: #1e1e1e;
 }
 
-.element:hover .tooltip {
+/* kb-focus = reached with the Tab key, tip-open = first tap on a touch screen */
+.element:hover .tooltip,
+.element.kb-focus .tooltip,
+.element.tip-open .tooltip {
     display: block;
 }
+
+.element.kb-focus,
+.element.tip-open {
+    z-index: 100;
+}
+
+/* Only the address, the copy chip and "Open website" react to a click */
+.element .tooltip { cursor: default; }
+.tooltip-url,
+.tooltip-open,
+.tooltip-close { cursor: pointer; }
+
+/* Used by the touch panel (see index.html) */
+.tooltip-open,
+.tooltip-close,
+.key-compact { display: none; }
 
 .tooltip-name {
     font-size: 0.9rem;
@@ -464,7 +477,7 @@ header .accent {
     transform: none;
 }
 
-/* Key element — "How to read" */
+/* Key element, "How to read" */
 .table-key {
     display: flex;
     align-items: center;
@@ -528,14 +541,15 @@ footer {
     display: flex;
     align-items: center;
     justify-content: space-between; /* Pushes content to the left and right edges */
+    gap: 0 20px;
     max-width: 1440px;
     margin: 0 auto;
 }
 
 /* Magenta Button Style */
 .print-btn-magenta {
-    background: #d81b60; /* Solid Magenta */
-    color: #fff;
+    background: #42A5F5;
+    color: #0f0f1f;
     text-decoration: none;
     padding: 12px 24px;
     border-radius: 6px;
@@ -543,13 +557,10 @@ footer {
     font-weight: 700;
     letter-spacing: 1px;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
 }
 
 .print-btn-magenta:hover {
-    background: #ad1457;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(216, 27, 96, 0.5);
+    background: #7cc0f8;
 }
 
 /* Right Side Tidy Up */
@@ -562,6 +573,22 @@ footer {
 .footer-text {
     text-align: right;
 }
+
+.footer-terms {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 24px;
+    max-width: 1440px;
+    margin: 8px auto 0;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: #8a97a8;
+}
+
+.footer-more { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.footer-more a { color: #42A5F5; text-decoration: none; }
+.footer-more a:hover { text-decoration: underline; }
 
 .footer-author {
     color: #aaa;
@@ -598,7 +625,7 @@ footer {
 }
 
 /* Flash animation for extension row tools when marker is hovered.
-   No transform: scale — that pushed bottom-right tiles past the grid edge
+   No transform: scale, that pushed bottom-right tiles past the grid edge
    and caused stray page scrollbars. The stronger glow gives the same visual punch. */
 @keyframes rowFlash {
     0%   { box-shadow: 0 0 4px 1px var(--cat-color); }
@@ -613,14 +640,14 @@ footer {
 }
 
 /* ============================================================
-   Period 8 — SYNTHETIC ELEMENTS (119+, AI DFIR)
-   Like elements beyond 118: lab-made, unstable, unconfirmed.
-   Translucent fill + dashed border + slow radiation pulse.
+   Period 8: SYNTHETIC ELEMENTS (119+, AI DFIR)
+   New AI tools that are not yet proven.
+   White fill + dashed border + one slow pulse when they appear.
    ============================================================ */
 .element.synthetic {
     background: #FFFFFF !important;
     border: 1.5px dashed rgba(0, 0, 0, 0.4);
-    animation: synthPulse 3.6s ease-in-out infinite;
+    animation: synthPulse 3.6s ease-in-out;   /* once, nothing on the page keeps moving */
 }
 
 @keyframes synthPulse {
@@ -633,34 +660,55 @@ footer {
     animation: none;
 }
 
-/* Collapsed by default — the 119+ toggle tile reveals the synthetic row.
+/* Collapsed by default, the 119+ toggle tile reveals the synthetic row.
    The AI tools only render when the grid carries .ai-open. */
 .periodic-table:not(.ai-open) .element[data-cat="ai"]:not(.row-marker) {
     display: none;
 }
 
 .periodic-table.ai-open .element[data-cat="ai"]:not(.row-marker) {
-    animation: aiSlideIn 0.35s ease backwards, synthPulse 3.6s ease-in-out 0.35s infinite;
+    animation: aiSlideIn 0.35s ease backwards, synthPulse 3.6s ease-in-out 0.35s;
 }
 
 @keyframes aiSlideIn {
+    /* The end state leaves opacity out, or dimmed tiles would first flash white */
     from { opacity: 0; transform: translateX(-14px); }
-    to   { opacity: 1; transform: none; }
+    to   { transform: none; }
+}
+
+/* Hovering the 119+ tile flashes its row, like the other two markers.
+   aiSlideIn stays first in the list so it does not play again. */
+@media (prefers-reduced-motion: no-preference) {
+    .periodic-table.ai-open .element[data-cat="ai"].row-highlight:not(.row-marker) {
+        animation: aiSlideIn 0.35s ease backwards, rowFlash 2s ease-in-out infinite;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .element.synthetic,
     .periodic-table.ai-open .element[data-cat="ai"]:not(.row-marker) { animation: none; }
+
+    /* Same highlight, without the pulse */
+    .row-highlight,
+    .periodic-table.ai-open .element[data-cat="ai"].row-highlight {
+        animation: none;
+        box-shadow: 0 0 14px 5px var(--cat-color);
+    }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .element.synthetic { animation: none; }
+/* While the row is open its tile can always be clicked to close it */
+.periodic-table.ai-open .ai-toggle.dimmed {
+    opacity: 0.45;
+    pointer-events: auto;
 }
 
-/* Install-command chip inside tooltips — clickable copy-to-clipboard.
+/* Install-command chip inside tooltips, clickable copy-to-clipboard.
    Tooltips WITH a chip become interactive while shown, so the mouse can
    travel from the tile into the tooltip without the tooltip closing.
    (The tooltip is a child of the tile <a>, so hovering it keeps :hover.) */
-.element:hover .tooltip:has(.tooltip-install) {
+.element:hover .tooltip:has(.tooltip-install),
+.element.kb-focus .tooltip:has(.tooltip-install),
+.element.tip-open .tooltip {
     pointer-events: auto;
 }
 
@@ -713,17 +761,17 @@ footer {
 
 .tooltip-install .copy-btn {
     cursor: pointer;
-    font-size: 0.8rem;
+    font-size: 0.66rem;
+    font-weight: 700;
     line-height: 1;
-    opacity: 0.75;
-    transition: opacity 0.15s, transform 0.15s;
+    color: #42A5F5;
+    transition: color 0.15s;
     flex-shrink: 0;
     user-select: none;
 }
 
 .tooltip-install .copy-btn:hover {
-    opacity: 1;
-    transform: scale(1.15);
+    color: #fff;
 }
 
 /* Responsive */
@@ -733,16 +781,8 @@ footer {
         min-width: 760px;
     }
 
-    .element .symbol {
-        font-size: 0.9rem;
-    }
-
-    .element .name {
-        font-size: 0.35rem;
-    }
-
     .element .number {
-        font-size: 0.4rem;
+        font-size: 0.45rem;
     }
 }
 
