@@ -259,7 +259,7 @@ If you use this work in research, teaching or a publication, please cite it:
 }
 ```
 
-The DOI above is the *concept DOI*: it always resolves to the newest version. Every release also has its own DOI, for v1.3.1 it is `10.5281/zenodo.22667667`.
+The DOI above is the *concept DOI*: it always resolves to the newest version. Every release also has its own DOI, for v1.3.2 it is `10.5281/zenodo.25667036`.
 GitHub's **Cite this repository** button reads [`CITATION.cff`](CITATION.cff) and produces the same thing in APA and BibTeX.
 
 ---
