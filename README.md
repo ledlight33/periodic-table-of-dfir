@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/categories-9%20%2B%20AI-fe7d37.svg" alt="categories">
   <img src="https://img.shields.io/badge/open%20source-64-4c1.svg" alt="open source">
   <img src="https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY--NC%204.0-lightgrey.svg" alt="license">
-  <a href="https://doi.org/10.5281/zenodo.22667666"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.22667666.svg" alt="DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.22667666"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22667666-007ec6.svg" alt="DOI"></a>
 </p>
 
 [![The Periodic Table of DFIR](assets/poster-4k.png)](https://ledlight33.github.io/periodic-table-of-dfir/)
@@ -264,7 +264,7 @@ If you use this work in research, teaching or a publication, please cite it:
 }
 ```
 
-The DOI above is the *concept DOI*: it always resolves to the newest version. Every release also has its own DOI, for v1.3.2 it is `10.5281/zenodo.25667036`.
+The DOI above is the *concept DOI*: it always resolves to the newest version. Every release also has its own DOI, for v1.3.3 it is `10.5281/zenodo.25668365`.
 GitHub's **Cite this repository** button reads [`CITATION.cff`](CITATION.cff) and produces the same thing in APA and BibTeX.
 
 ---
