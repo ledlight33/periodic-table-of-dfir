@@ -52,7 +52,7 @@ const ELEMENTS = [
 
     // === Row 4 - FW(c:1-2) + Disk(c:3-7) + Hybrid(c:8-9) + Network(c:10-17) + LogTI(c:18) ===
     { n:19,  s:'D3', name:'D3FEND',           cat:'framework', l:'fr',  r:4,  c:1,  os:['standard'],           url:'https://d3fend.mitre.org', d:'MITRE defensive techniques knowledge graph' },
-    { n:20,  s:'FC', name:'FACT',            cat:'framework', l:'fr',  r:4,  c:2,  os:['standard'],           url:'https://zenodo.org/records/18005597', d:'Framework for attributing digital evidence to a person' },
+    { n:20,  s:'SW', name:'SWGDE',           cat:'framework', l:'std', r:4,  c:2,  os:['standard'],           url:'https://www.swgde.org/documents/', d:'Best practices for digital and multimedia evidence' },
     { n:21,  s:'Au', name:'Autopsy',          cat:'disk',      l:'os',  r:4,  c:3,  os:['win','lin','mac'],    url:'https://www.autopsy.com', d:'Open-source digital forensics platform' },
     { n:22,  s:'FT', name:'FTK Imager',       cat:'disk',      l:'fr',  r:4,  c:4,  os:['win'],                url:'https://www.exterro.com/digital-forensics-software/ftk-imager', d:'Forensic disk imaging, preview and RAM capture tool' },
     { n:23,  s:'Vo', name:'Volatility',       cat:'disk',      l:'fr',  r:4,  c:5,  os:['win','lin','mac'],    url:'https://www.volatilityfoundation.org', d:'Advanced memory forensics framework', install:'pip install volatility3' },
@@ -72,7 +72,7 @@ const ELEMENTS = [
 
     // === Row 5 - FW(c:1-2) + Disk(c:3-6) + Hybrid(c:7-8) + Network(c:9-13) + IR(c:14-18) ===
     { n:37,  s:'I5', name:'ISO 27035',        cat:'framework', l:'std', r:5,  c:1,  os:['standard'],           url:'https://www.iso.org/standard/78973.html', d:'Incident management standard' },
-    { n:38,  s:'I7', name:'ISO 27037',        cat:'framework', l:'std', r:5,  c:2,  os:['standard'],           url:'https://www.iso.org/standard/44381.html', d:'Digital evidence handling guidelines' },
+    { n:38,  s:'I7', name:'ISO 27037',        cat:'framework', l:'std', r:5,  c:2,  os:['standard'],           url:'https://www.iso.org/standard/44381.html', d:'Digital evidence handling guidelines, also a European standard (EN)' },
     { n:39,  s:'Kp', name:'KAPE',             cat:'disk',      l:'fr',  r:5,  c:3,  os:['win'],                url:'https://ericzimmerman.github.io/KapeDocs/', d:'Kroll triage collector and parser (check license for paid client work)' },
     { n:40,  s:'BE', name:'Bulk Extractor',   cat:'disk',      l:'os',  r:5,  c:4,  os:['win','lin','mac'],    url:'https://github.com/simsong/bulk_extractor', d:'Extract useful artifacts from disk images' },
     { n:41,  s:'PR', name:'PhotoRec',         cat:'disk',      l:'os',  r:5,  c:5,  os:['win','lin','mac'],    url:'https://www.cgsecurity.org/wiki/PhotoRec', d:'Recover lost files from disk images', install:'sudo apt install testdisk' },
@@ -196,7 +196,7 @@ const SEARCH_ALIASES = {
     OC: 'Filigran',
     Ts: 'Google',
     Ar: 'Nextron',
-    FC: 'Attribution Framework',
+    SW: 'Scientific Working Group on Digital Evidence',
     FT: 'Exterro AccessData',
     Vo: 'Volatility 3',
     TK: 'TSK',

@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.3.3 - December 2026
+
+### Changed: core tools (still exactly 118)
+| # | In | Out |
+|---|---|---|
+| 20 | SWGDE | FACT |
+
+- SWGDE is the Scientific Working Group on Digital Evidence. Its best practice documents for digital and multimedia evidence are free, kept up to date, and cover the work from collection to presentation in court. The table keeps its places for what is most established in each category
+- The new symbol is **SW**. Position, category and color stay the same, and so does every other tile
+- ISO 27037 now says that it is also a European standard (EN ISO/IEC 27037)
+- Core totals are now 64 Open Source, 23 Commercial, 11 Freemium, 12 Free, 8 Standards
+
+### Changed: print and images
+- The poster, the handout, the demo and the share image were made again with the new tile and version number
+
+---
+
 ## v1.3.2 - December 2026
 
 ### Changed: core tools (still exactly 118)

@@ -8,7 +8,7 @@
 
 ---
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.3.2-007ec6.svg" alt="version">
+  <img src="https://img.shields.io/badge/version-1.3.3-007ec6.svg" alt="version">
   <img src="https://img.shields.io/badge/tools-118-97ca00.svg" alt="tools">
   <img src="https://img.shields.io/badge/synthetic%20AI-13-ffffff.svg" alt="synthetic AI">
   <img src="https://img.shields.io/badge/categories-9%20%2B%20AI-fe7d37.svg" alt="categories">
@@ -69,8 +69,8 @@ In the real periodic table, elements beyond 118 are still hypothetical. Here, **
 | Open Source | 64 |
 | Commercial | 23 |
 | Freemium | 11 |
-| Free | 13 |
-| Standards / Frameworks | 7 |
+| Free | 12 |
+| Standards / Frameworks | 8 |
 | **Core table** | **118** |
 | Synthetic AI (119-131) | 13 |
 | **Grand total** | **131** |
@@ -168,12 +168,17 @@ periodic-table-of-dfir/
 
 ## Versioning
 
-**v1.3.2** is the current release.
+**v1.3.3** is the current release.
+
+### What's new in v1.3.3
+- **SWGDE** takes place 20 in Frameworks & Standards, instead of FACT: free best practice documents for digital and multimedia evidence, from collection to presentation in court
+- **ISO 27037** now says that it is also a European standard (EN ISO/IEC 27037)
+- License labels are now 64 Open Source, 23 Commercial, 11 Freemium, 12 Free, 8 Standards
 
 ### What's new in v1.3.2
-- **Ten core tools renewed:** FACT, tcpflow, nfdump, Plaso, AVML, Zircolite, WinPmem, Cloud Forensics Utils, androidqf and SAF join the table, to keep it current and well maintained
+- **Core tools renewed:** tcpflow, nfdump, Plaso, AVML, Zircolite, WinPmem, Cloud Forensics Utils, androidqf and SAF join the table, to keep it current and well maintained
 - **The synthetic row grows to 13 (119-131):** BelkaGPT, Cellebrite Genesis, Mulder, GhidraMCP, IDA MCP and REA join, and Elastic AI Agent replaces the older AI Assistant name
-- **License labels corrected:** 64 Open Source, 23 Commercial, 11 Freemium, 13 Free, 7 Standards
+- **License labels corrected** for Graylog, Security Onion, Volatility and MVT
 - Links, descriptions, platforms and install commands reviewed and corrected
 - Reg Explorer is now **Re** and Thor is now **Tr**, so no two symbols differ only in letter case
 - **Easier to read:** larger tool names that are no longer cut, a dark ring around every license dot, dark letters on the green and the light blue tiles, and a calm background without moving parts

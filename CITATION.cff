@@ -27,7 +27,7 @@ keywords:
   - taxonomy
   - visual reference
 license: CC-BY-NC-4.0
-version: '1.3.2'
+version: '1.3.3'
 date-released: '2026-12-26'
 # Concept DOI: always resolves to the most recent version
 doi: 10.5281/zenodo.22667666

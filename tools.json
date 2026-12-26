@@ -339,15 +339,15 @@
     },
     {
       "number": 20,
-      "symbol": "FC",
-      "name": "FACT",
+      "symbol": "SW",
+      "name": "SWGDE",
       "category": "framework",
-      "license": "fr",
+      "license": "std",
       "platforms": [
         "standard"
       ],
-      "url": "https://zenodo.org/records/18005597",
-      "description": "Framework for attributing digital evidence to a person"
+      "url": "https://www.swgde.org/documents/",
+      "description": "Best practices for digital and multimedia evidence"
     },
     {
       "number": 21,
@@ -586,7 +586,7 @@
         "standard"
       ],
       "url": "https://www.iso.org/standard/44381.html",
-      "description": "Digital evidence handling guidelines"
+      "description": "Digital evidence handling guidelines, also a European standard (EN)"
     },
     {
       "number": 39,
